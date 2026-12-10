@@ -10,6 +10,9 @@ opt.tabstop = 2
 opt.shiftwidth = 2
 opt.expandtab = true
 
+-- Keep cwd at the launch directory instead of switching to the opened file's project root
+vim.g.root_spec = { "cwd" }
+
 opt.numberwidth = 5
 opt.wrap = false
 opt.ignorecase = true
@@ -18,18 +21,21 @@ opt.mouse = "a"
 
 -- :w and :q capital variants (from old vimrc)
 local aliases = {
-  Q = "q",
-  W = "w",
-  WQ = "wq",
-  Wq = "wq",
-  WA = "wa",
-  Wa = "wa",
-  QA = "qa",
-  Qa = "qa",
-  Wqa = "wqa",
-  WQa = "wqa",
-  WQA = "wqa",
+	Q = "q",
+	W = "w",
+	WQ = "wq",
+	Wq = "wq",
+	WA = "wa",
+	Wa = "wa",
+	QA = "qa",
+	Qa = "qa",
+	Wqa = "wqa",
+	WQa = "wqa",
+	WQA = "wqa",
 }
 for lhs, rhs in pairs(aliases) do
-  vim.api.nvim_create_user_command(lhs, rhs, {})
+	vim.api.nvim_create_user_command(lhs, rhs, {})
 end
+
+-- do not use clipboard in nvim
+opt.clipboard = ""

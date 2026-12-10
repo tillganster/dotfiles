@@ -8,12 +8,11 @@
 - clean: ["~"]
 
 - link:
-    # ~/.zshrc: shell/zshrc
     # ~/.zsh_plugins.txt: shell/zshplugins
     # ~/.oh-my-posh.yaml: shell/oh-my-posh.yaml
 
     ~/.tmux.conf: shell/tmux.conf
-
+    ~/.zshrc: shell/zshrc
     ~/.vimrc: vimrc
     ~/.xdg/nvim:
       path: nvim/
@@ -23,6 +22,15 @@
     ~/.vim/coc-settings.json:
       path: coc-settings.json
       create: true
+    ~/.xdg/opencode/cli.json:
+      path: opencode/cli.json
+      create: true
+    ~/.xdg/opencode/themes/dracula.json:
+      path: opencode/dracula/dracula.json
+      create: true
+    ~/.xdg/opencode/tui.json:
+      path: opencode/tui.json
+      create: true
     # "~/Library/Application Support/Code/User/settings.json":
     #   path: vscode/settings.json
     #   create: true
@@ -30,10 +38,8 @@
 
 - shell:
     - [git submodule update --init --recursive, Installing submodules]
-    - [brew install jandedobbeleer/oh-my-posh/oh-my-posh, Installing oh my posh]
+    - [brew bundle --file=Brewfile, Installing Homebrew packages]
     - [
         "[ -d shell ] && git clone https://github.com/dracula/iterm.git ~/iterm2-dracula",
         Installing Dracula theme for iTerm2,
       ]
-
-    #- [bash -c "vscode/install_extensions.sh", Installing VSCode extensions]

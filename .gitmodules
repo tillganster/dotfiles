@@ -4,3 +4,6 @@
 [submodule "antidote"]
 	path = antidote
 	url = https://github.com/mattmc3/antidote
+[submodule "opencode/dracula"]
+	path = opencode/dracula
+	url = https://github.com/dracula/opencode.git
