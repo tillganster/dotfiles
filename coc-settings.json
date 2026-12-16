@@ -45,5 +45,9 @@
   "kotlin.languageServer.path": "",
   "kotlin.java.opts": "",
 
-  "github-enterprise.uri": "https://mercedes-benz.ghe.com"
+  "github-enterprise.uri": "https://mercedes-benz.ghe.com",
+  "json.schemaDownload.trustedDomains": {
+    "https://opencode.ai": true,
+    "https://models.dev": true
+  }
 }
