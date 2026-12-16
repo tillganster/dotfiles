@@ -12,5 +12,7 @@
       }
     }
   ],
-  "theme": "dracula"
+  "theme": {
+    "name": "dracula"
+  }
 }
