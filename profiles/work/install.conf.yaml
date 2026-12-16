@@ -1,0 +1,5 @@
+- link:
+    ~/.zshrc.profile: profiles/work/env.zsh
+
+# - shell:
+#     - [brew bundle --file=profiles/work/Brewfile, Installing work Homebrew packages]

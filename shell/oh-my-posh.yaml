@@ -1,72 +1,153 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
-palette:
-  green: "#50fa7b"
-  dark_bg: "#282a36"
-  dark_violet: "#44475a"
-  light_grey: "#f8f8f2"
-  mid_violet: "#6272a4"
-  cyan: "#8be9fd"
-  orange: "#ffb86c"
-  pink: "#ff79c6"
-  purple: "#bd93f9"
-  red: "#ff5555"
-  yellow: "#f1fa8c"
+#
+# Recreates the previous oh-my-zsh + powerlevel10k (powerlevel9k style) prompt:
+#   left:  os_icon context vcs dir dir_writable
+#   right: command_execution_time status root_indicator background_jobs battery time vi_mode
+# Colors are ANSI names so they follow the terminal theme (Dracula), like p10k did.
+# Nerd Font icons are written as "\uXXXX" escapes (double-quoted YAML) so they survive editors and tools.
+version: 3
+final_space: true
 
 blocks:
   - type: prompt
     alignment: left
+    newline: true
     segments:
-      # - properties:
-      #     template: '{{ .UserName }} '
-      #   leading_diamond: x
-      #   foreground: '#ffffff'
-      #   background: '#6272a4'
-      #   type: session
-      #   style: diamond
       - type: os
         style: plain
-        foreground: "p:purple"
-        background: "transparent"
-      - properties:
-          style: powerlevel
-        foreground: "p:light_grey"
-        powerline_symbol: 
-        background: "#bd93f9"
-        type: path
+        foreground: "white"
+        background: "black"
+        template: " {{ .Icon }} "
+
+      - type: session
         style: powerline
+        powerline_symbol: "\ue0b0"
+        foreground: "yellow"
+        background: "black"
+        template: " {{ .UserName }}@{{ (split \".\" .HostName)._0 }} "
+
       - type: git
         style: powerline
-        powerline_symbol: 
-        #foreground: "#1E1E2E"
-        #background: "#A6E3A1"
-        
+        powerline_symbol: "\ue0b0"
+        foreground: "black"
+        background: "green"
         background_templates:
-          - "{{ if .UpstreamGone }}#F38BA8{{ end }}"
-          - "{{ if or (.Working.Changed) (.Staging.Changed) }}p:yellow{{ end }}"
-          - "{{ if gt .Staging.Unmerged 0 }}p:orange{{ end }}"
-          - "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#FAB387{{ end }}"
-          - "{{ if gt .Ahead 0 }}#CBA6F7{{ end }}"
-          - "{{ if gt .Behind 0 }}#89B4FA{{ end }}"
-        
-        template: >-
-          {{ " " }}{{ .UpstreamIcon }} {{ .HEAD }}        
-        properties:
-          branch_icon: " "
-          branch_identical_icon: ≡
-          branch_ahead_icon: ↑
-          branch_behind_icon: ↓
-          branch_gone_icon: ≢
-          commit_icon: " "
-          tag_icon: " "
-          rebase_icon: " "
-          cherry_pick_icon: " "
-          revert_icon: " "
-          merge_icon: " "
-          no_commits_icon: "󰜄 "
-          github_icon: " "
-          gitlab_icon: " "
-          bitbucket_icon: " "
-          azure_devops_icon: " "
-          git_icon: " "   
-version: 3
-final_space: true
+          - "{{ if or (.Working.Changed) (.Staging.Changed) }}yellow{{ end }}"
+        template: " {{ .UpstreamIcon }}{{ .HEAD }}\
+          {{ if .Rebase }} {{ .Rebase.Current }}/{{ .Rebase.Total }}{{ end }}\
+          {{ if .Staging.Changed }} \uf055{{ end }}\
+          {{ if or (gt .Working.Modified 0) (gt .Working.Deleted 0) (gt .Working.Unmerged 0) }} \uf06a{{ end }}\
+          {{ if gt .Working.Untracked 0 }} \uf059{{ end }}\
+          {{ if gt .Behind 0 }} \uf01a {{ .Behind }}{{ end }}\
+          {{ if gt .Ahead 0 }} \uf01b {{ .Ahead }}{{ end }}\
+          {{ if gt .StashCount 0 }} \uf01c {{ .StashCount }}{{ end }} "
+        options:
+          fetch_status: true
+          fetch_stash_count: true
+          fetch_upstream_icon: true
+          branch_icon: "\uf126 "
+          commit_icon: "\ue729 "
+          tag_icon: "\uf02b "
+          rebase_icon: "\ue728 "
+          cherry_pick_icon: "\ue29b "
+          revert_icon: "\uf0e2 "
+          merge_icon: "\ue727 "
+          github_icon: "\uf113 "
+          gitlab_icon: "\uf296 "
+          bitbucket_icon: "\ue703 "
+          azure_devops_icon: "\uebe8 "
+          git_icon: "\uf1d3 "
+          upstream_icons:
+            ghe.com: "\uf113 "
+
+      - type: path
+        style: powerline
+        powerline_symbol: "\ue0b0"
+        foreground: "black"
+        background: "blue"
+        template: " {{ if eq .Path \"~\" }}\uf015{{ else if hasPrefix \"~\" .Path }}\uf07c{{ else }}\uf115{{ end }} {{ .Path }} "
+        options:
+          style: letter
+
+      - type: text
+        style: powerline
+        powerline_symbol: "\ue0b0"
+        foreground: "lightYellow"
+        background: "red"
+        template: "{{ if not .Segments.Path.Writable }} \uf023 {{ end }}"
+
+  # Right side of the input line (re-rendered on vi mode changes, OMP_VI_MODE is set in zshrc)
+  - type: rprompt
+    segments:
+      - type: executiontime
+        style: powerline
+        powerline_symbol: "\ue0b2"
+        invert_powerline: true
+        foreground: "lightYellow"
+        background: "red"
+        template: " {{ .FormattedMs }} \uf252 "
+        options:
+          threshold: 3000
+          style: austin
+
+      - type: status
+        style: powerline
+        powerline_symbol: "\ue0b2"
+        invert_powerline: true
+        foreground: "green"
+        background: "black"
+        foreground_templates:
+          - "{{ if .Error }}lightYellow{{ end }}"
+        background_templates:
+          - "{{ if .Error }}red{{ end }}"
+        template: "{{ if .Error }} {{ .Code }} \u21b5 {{ else }} \uf00c {{ end }}"
+        options:
+          always_enabled: true
+
+      - type: text
+        style: powerline
+        powerline_symbol: "\ue0b2"
+        invert_powerline: true
+        foreground: "yellow"
+        background: "black"
+        template: "{{ if .Root }} \ue614 {{ end }}"
+
+      - type: text
+        style: powerline
+        powerline_symbol: "\ue0b2"
+        invert_powerline: true
+        foreground: "cyan"
+        background: "black"
+        template: "{{ if gt .Jobs 0 }} {{ if gt .Jobs 1 }}{{ .Jobs }} {{ end }}\uf013 {{ end }}"
+
+      - type: battery
+        style: powerline
+        powerline_symbol: "\ue0b2"
+        invert_powerline: true
+        foreground: "white"
+        background: "black"
+        foreground_templates:
+          - "{{ if lt .Percentage 10 }}red{{ end }}"
+          - '{{ if eq .State.String "Charging" }}yellow{{ end }}'
+          - '{{ if eq .State.String "Full" }}green{{ end }}'
+        template: " {{ .Percentage }}% \uf240 "
+
+      - type: time
+        style: powerline
+        powerline_symbol: "\ue0b2"
+        invert_powerline: true
+        foreground: "black"
+        background: "#af00ff"
+        template: " {{ .CurrentDate | date .Format }} \uf017 "
+        options:
+          time_format: "3:04 PM"
+
+      - type: text
+        style: powerline
+        powerline_symbol: "\ue0b2"
+        invert_powerline: true
+        foreground: "black"
+        background: "cyan"
+        background_templates:
+          - '{{ if eq .Env.OMP_VI_MODE "normal" }}green{{ end }}'
+        template: '{{ if eq .Env.OMP_VI_MODE "normal" }} NORMAL {{ else }} INSERT {{ end }}'

@@ -8,8 +8,8 @@
 - clean: ["~"]
 
 - link:
-    # ~/.zsh_plugins.txt: shell/zshplugins
-    # ~/.oh-my-posh.yaml: shell/oh-my-posh.yaml
+    ~/.zsh_plugins.txt: shell/zshplugins
+    ~/.oh-my-posh.yaml: shell/oh-my-posh.yaml
 
     ~/.tmux.conf: shell/tmux.conf
     ~/.zshrc: shell/zshrc
@@ -37,9 +37,9 @@
     #   force: true
 
 - shell:
-    - [git submodule update --init --recursive, Installing submodules]
-    - [brew bundle --file=Brewfile, Installing Homebrew packages]
-    - [
-        "[ -d shell ] && git clone https://github.com/dracula/iterm.git ~/iterm2-dracula",
-        Installing Dracula theme for iTerm2,
-      ]
+    #- [git submodule update --init --recursive, Installing submodules]
+    #- [brew bundle --file=Brewfile, Installing Homebrew packages]
+    #- [
+    #    "[ -d shell ] && git clone https://github.com/dracula/iterm.git ~/iterm2-dracula",
+    #    Installing Dracula theme for iTerm2,
+    #  ]

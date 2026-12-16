@@ -1,15 +1,41 @@
 #!/usr/bin/env bash
+#
+# Usage: ./install [profile] [dotbot options]
+#
+# Runs install.conf.yaml, then profiles/<profile>/install.conf.yaml.
+# The chosen profile is remembered in ~/.dotfiles-profile.
 
 set -e
 
 CONFIG="install.conf.yaml"
 DOTBOT_DIR="dotbot"
-
 DOTBOT_BIN="bin/dotbot"
+PROFILE_FILE="${HOME}/.dotfiles-profile"
+DEFAULT_PROFILE="personal"
+
 BASEDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [[ -n "$1" && "$1" != -* ]]; then
+  PROFILE="$1"
+  shift
+elif [[ -f "${PROFILE_FILE}" ]]; then
+  PROFILE="$(cat "${PROFILE_FILE}")"
+else
+  PROFILE="${DEFAULT_PROFILE}"
+fi
+
+PROFILE_CONFIG="profiles/${PROFILE}/install.conf.yaml"
+if [[ ! -f "${BASEDIR}/${PROFILE_CONFIG}" ]]; then
+  echo "Unknown profile '${PROFILE}'. Available profiles:" >&2
+  ls "${BASEDIR}/profiles" >&2
+  exit 1
+fi
+
+echo "Installing with profile: ${PROFILE}"
+echo "${PROFILE}" > "${PROFILE_FILE}"
 
 cd "${BASEDIR}"
 git -C "${DOTBOT_DIR}" submodule sync --quiet --recursive
 git submodule update --init --recursive "${DOTBOT_DIR}"
 
-"${BASEDIR}/${DOTBOT_DIR}/${DOTBOT_BIN}" -d "${BASEDIR}" -c "${CONFIG}" "${@}"
+"${BASEDIR}/${DOTBOT_DIR}/${DOTBOT_BIN}" -d "${BASEDIR}" -c "${CONFIG}" "${PROFILE_CONFIG}" "${@}"
