@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
 #
 # Recreates the previous oh-my-zsh + powerlevel10k (powerlevel9k style) prompt:
-#   left:  os_icon context vcs dir dir_writable
-#   right: command_execution_time status root_indicator background_jobs battery time vi_mode
+#   left:  os_icon vcs dir dir_writable + language versions
+#   right: command_execution_time status root_indicator background_jobs vi_mode
 # Colors are ANSI names so they follow the terminal theme (Dracula), like p10k did.
 # Nerd Font icons are written as "\uXXXX" escapes (double-quoted YAML) so they survive editors and tools.
 version: 3
@@ -15,16 +15,9 @@ blocks:
     segments:
       - type: os
         style: plain
-        foreground: "white"
+        foreground: "#bd93f9"
         background: "black"
         template: " {{ .Icon }} "
-
-      - type: session
-        style: powerline
-        powerline_symbol: "\ue0b0"
-        foreground: "yellow"
-        background: "black"
-        template: " {{ .UserName }}@{{ (split \".\" .HostName)._0 }} "
 
       - type: git
         style: powerline
@@ -76,6 +69,34 @@ blocks:
         background: "red"
         template: "{{ if not .Segments.Path.Writable }} \uf023 {{ end }}"
 
+      - type: go
+        style: powerline
+        powerline_symbol: "\ue0b0"
+        foreground: "black"
+        background: "cyan"
+        template: " \ue627 {{ .Full }} "
+
+      - type: node
+        style: powerline
+        powerline_symbol: "\ue0b0"
+        foreground: "black"
+        background: "green"
+        template: " \U000f0399 {{ .Full }} "
+
+      - type: python
+        style: powerline
+        powerline_symbol: "\ue0b0"
+        foreground: "black"
+        background: "yellow"
+        template: " \ue73c {{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }} "
+
+      - type: java
+        style: powerline
+        powerline_symbol: "\ue0b0"
+        foreground: "black"
+        background: "#ffb86c"
+        template: " \ue738 {{ .Full }} "
+
   # Right side of the input line (re-rendered on vi mode changes, OMP_VI_MODE is set in zshrc)
   - type: rprompt
     segments:
@@ -119,28 +140,6 @@ blocks:
         foreground: "cyan"
         background: "black"
         template: "{{ if gt .Jobs 0 }} {{ if gt .Jobs 1 }}{{ .Jobs }} {{ end }}\uf013 {{ end }}"
-
-      - type: battery
-        style: powerline
-        powerline_symbol: "\ue0b2"
-        invert_powerline: true
-        foreground: "white"
-        background: "black"
-        foreground_templates:
-          - "{{ if lt .Percentage 10 }}red{{ end }}"
-          - '{{ if eq .State.String "Charging" }}yellow{{ end }}'
-          - '{{ if eq .State.String "Full" }}green{{ end }}'
-        template: " {{ .Percentage }}% \uf240 "
-
-      - type: time
-        style: powerline
-        powerline_symbol: "\ue0b2"
-        invert_powerline: true
-        foreground: "black"
-        background: "#af00ff"
-        template: " {{ .CurrentDate | date .Format }} \uf017 "
-        options:
-          time_format: "3:04 PM"
 
       - type: text
         style: powerline
