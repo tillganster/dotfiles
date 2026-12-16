@@ -410,3 +410,4 @@ bindkey '^V' open_vim
 export NODE_EXTRA_CA_CERTS=~/Corp-Root-CA-G2-G3.crt
 
 alias oc="opencode"
+_append_to_path "$HOME/.local/bin"
